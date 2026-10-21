@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0">
+  <!-- I keep it flat: Home is the root and every other page is a child of it -->
+  <siteMapNode url="~/Default.aspx" title="Home" description="Home page">
+    <siteMapNode url="~/Items.aspx" title="View Found Items" description="See items that were found" />
+    <siteMapNode url="~/AddItem.aspx" title="Add an Item" description="Report an item you found" />
+    <!-- These two are in the Admin folder, so anonymous visitors will not see them -->
+    <siteMapNode url="~/Admin/ManageItems.aspx" title="Manage Items" description="Mark claimed or delete" />
+    <siteMapNode url="~/Admin/Logout.aspx" title="Logout" description="Sign out" />
+  </siteMapNode>
+</siteMap>

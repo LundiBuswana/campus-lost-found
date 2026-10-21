@@ -1,0 +1,132 @@
+﻿/* I keep my colours in variables so I can change the whole theme in one place */
+:root {
+    --blue: #1e3a6e; /* I change this to my Bridge the Gap blue */
+    --blue-dark: #142a52;
+    --blue-light: #2f56a3;
+    --smoke: #f5f5f5; /* white smoke */
+    --text: #1d1d1b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--smoke);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* I put the sidebar and the page area side by side */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: var(--blue);
+    color: #fff;
+    padding: 20px 0;
+    flex-shrink: 0;
+}
+
+/* My logo and title are stacked: logo on top, text below it */
+.brand {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    padding: 0 20px 18px;
+    border-bottom: 1px solid var(--blue-light);
+    margin-bottom: 12px;
+}
+
+/* The logo sits on a white box so it stays visible on the blue sidebar.
+   If I get a white version of the logo, I can remove the background and padding. */
+.brand-logo {
+    display: block;
+    width: 150px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 10px;
+    background: #fff;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+.brand-text {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.brand:hover .brand-text {
+    text-decoration: underline;
+}
+
+/* the menu is a list, so I remove the bullets */
+.side-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.side-menu a,
+.login-link {
+    display: block;
+    padding: 10px 20px;
+    color: #fff;
+    text-decoration: none;
+    border-left: 4px solid transparent;
+}
+
+    .side-menu a:hover,
+    .login-link:hover {
+        background: var(--blue-dark);
+        border-left-color: var(--smoke);
+    }
+
+    .side-menu a.selected {
+        background: var(--blue-dark);
+        border-left-color: var(--smoke);
+    }
+
+.login-link {
+    margin-top: 12px;
+    border-top: 1px solid var(--blue-light);
+}
+
+/* the main area holds the page content and the footer */
+.main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.content {
+    flex: 1;
+    padding: 28px 32px;
+}
+
+.site-footer {
+    background: var(--blue-dark);
+    color: #fff;
+    padding: 14px 32px;
+    font-size: 0.9rem;
+}
+
+/* on small screens I put the sidebar on top instead of the left */
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+}
