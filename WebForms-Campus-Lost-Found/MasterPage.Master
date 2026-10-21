@@ -1,0 +1,62 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MasterPage.master.cs" Inherits="WebForms_Campus_Lost_Found.MasterPage" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Campus Lost &amp; Found</title>
+    <%-- I use ~/ so the link still works when the folder is copied to another drive --%>
+    <link href="~/Stylesheet/site.css" rel="stylesheet" runat="server" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="layout">
+
+            <%-- This is my left sidebar. It shows on every page. --%>
+            <aside class="sidebar">
+                <%-- My logo and title are one link. Clicking it takes me back to the home page. --%>
+                <a href="~/Default.aspx" runat="server" class="brand">
+                    <%-- I use ~/ so the image still loads when the folder is copied to another drive --%>
+                    <img src="~/Images/Logo.png" runat="server"
+                         alt="Nelson Mandela University logo" class="brand-logo" />
+                    <span class="brand-text">Campus Lost &amp; Found</span>
+                </a>
+
+                <%-- The menu reads its links from Web.sitemap --%>
+                <asp:SiteMapDataSource ID="SiteMapDS" runat="server" ShowStartingNode="true" />
+                <asp:Menu ID="SideMenu" runat="server"
+                          DataSourceID="SiteMapDS"
+                          RenderingMode="List"
+                          StaticDisplayLevels="2"
+                          Orientation="Vertical"
+                          CssClass="side-menu"></asp:Menu>
+
+                <%-- This part changes depending on whether the admin is logged in --%>
+                <asp:LoginView ID="AdminLoginView" runat="server">
+                    <AnonymousTemplate>
+                        <a class="login-link" href="~/Login.aspx" runat="server">Admin Login</a>
+                    </AnonymousTemplate>
+                    <LoggedInTemplate>
+                        <div class="login-link">Logged in as admin</div>
+                    </LoggedInTemplate>
+                </asp:LoginView>
+            </aside>
+
+            <div class="main-area">
+                <main class="content">
+                    <%-- every page puts its own content here --%>
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+                </main>
+
+                <footer class="site-footer">
+                    <%-- I change this to my real name, surname and student number --%>
+                    Lundi Buswana &middot; 221519769
+                </footer>
+            </div>
+
+        </div>
+    </form>
+</body>
+</html>
