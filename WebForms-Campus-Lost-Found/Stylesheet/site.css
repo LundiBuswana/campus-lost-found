@@ -118,6 +118,7 @@ body {
     color: #fff;
     padding: 14px 32px;
     font-size: 0.9rem;
+    text-align:center;
 }
 
 /* on small screens I put the sidebar on top instead of the left */
