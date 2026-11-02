@@ -1,0 +1,22 @@
+﻿@model MVC_Campus_Lost_Found.Models.Item
+
+@{
+    ViewData["Title"] = "Delete Item";
+}
+
+<h2 class="page-title">Delete Item</h2>
+<p class="page-intro">Are you sure you want to delete this item? This cannot be undone.</p>
+
+<div class="panel">
+    <p><strong>@Model.ItemName</strong> &ndash; @Model.Description</p>
+    <p>
+        Category: @Model.Category<br />
+        Found at @Model.LocationFound on @Model.DateFound.ToString("dd MMM yyyy")
+    </p>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@Model.ItemID" />
+        <button type="submit" class="btn-danger">Delete</button>
+        <a asp-action="Manage">Cancel</a>
+    </form>
+</div>

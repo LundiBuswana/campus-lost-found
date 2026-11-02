@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using MVC_Campus_Lost_Found.Data;
 
@@ -9,10 +10,19 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// I turn on cookie login. When someone who is not logged in opens a page marked [Authorize],
+// they are sent to my login page. This is the Core version of Forms Authentication.
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Account/Login";
+        options.AccessDeniedPath = "/Account/Login";
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+    });
+
 var app = builder.Build();
 
 // When the app starts, I create the database if it is not there and apply my migrations.
-// This is what makes it work on another computer without any commands.
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
@@ -30,6 +40,8 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+// Authentication first (who are you?), then authorization (are you allowed?)
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(

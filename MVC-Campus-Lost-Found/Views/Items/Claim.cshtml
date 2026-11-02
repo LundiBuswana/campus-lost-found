@@ -1,0 +1,32 @@
+﻿@model MVC_Campus_Lost_Found.Models.Item
+
+@{
+    ViewData["Title"] = "Mark as Claimed";
+}
+
+<h2 class="page-title">Mark as Claimed</h2>
+<p class="page-intro">Check the owner's proof first, then type their name.</p>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert-error">@ViewBag.Error</div>
+}
+
+<div class="panel">
+    <p><strong>@Model.ItemName</strong> &ndash; @Model.Description</p>
+    <p>Found at @Model.LocationFound on @Model.DateFound.ToString("dd MMM yyyy")</p>
+
+    <form asp-action="Claim" method="post">
+        @* I send the ID of the item with the form, so the controller knows which one to update *@
+        <input type="hidden" name="id" value="@Model.ItemID" />
+
+        <div class="form-group">
+            <label for="claimentName">Claimant name</label>
+            <input type="text" id="claimentName" name="claimentName" class="form-control"
+                   maxlength="100" placeholder="Name of the owner" />
+        </div>
+
+        <button type="submit" class="btn-primary">Mark as claimed</button>
+        <a asp-action="Manage">Cancel</a>
+    </form>
+</div>
