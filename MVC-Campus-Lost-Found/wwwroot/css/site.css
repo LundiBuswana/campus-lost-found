@@ -1,22 +1,333 @@
-html {
-  font-size: 14px;
+/* I keep my colours in variables, the same ones as my Web Forms site */
+:root {
+    --blue: #1e3a6e;
+    --blue-dark: #142a52;
+    --blue-light: #2f56a3;
+    --smoke: #f5f5f5;
+    --text: #1d1d1b;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+* {
+    box-sizing: border-box;
 }
 
 body {
-  margin-bottom: 60px;
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--smoke);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* I put the sidebar and the page area side by side */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: var(--blue);
+    color: #fff;
+    padding: 20px 0;
+    flex-shrink: 0;
+}
+
+/* Logo on top, name below it */
+.brand {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    padding: 0 20px 18px;
+    border-bottom: 1px solid var(--blue-light);
+    margin-bottom: 12px;
+}
+
+.brand-logo {
+    display: block;
+    width: 150px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 10px;
+    background: #fff;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+.brand-text {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.brand:hover {
+    color: #fff;
+}
+
+    .brand:hover .brand-text {
+        text-decoration: underline;
+    }
+
+/* The menu links */
+.side-menu a,
+.login-link {
+    display: block;
+    padding: 10px 20px;
+    color: #fff;
+    text-decoration: none;
+    border-left: 4px solid transparent;
+}
+
+    .side-menu a:hover,
+    .login-link:hover,
+    .side-menu a.selected {
+        background: var(--blue-dark);
+        border-left-color: var(--smoke);
+        color: #fff;
+    }
+
+.login-link {
+    margin-top: 12px;
+    border-top: 1px solid var(--blue-light);
+}
+
+/* The Logout button must look like a link */
+.logout-btn {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border-right: 0;
+    border-bottom: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* The page area holds the content and the footer */
+.main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.content {
+    flex: 1;
+    padding: 28px 32px;
+}
+
+.site-footer {
+    background: var(--blue-dark);
+    color: #fff;
+    padding: 14px 32px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* ===== Home page ===== */
+.home-hero {
+    background-image: linear-gradient(rgba(20, 42, 82, 0.65), rgba(20, 42, 82, 0.65)), url('../images/home-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    padding: 60px 32px;
+    border-radius: 10px;
+}
+
+    .home-hero h2 {
+        color: #fff;
+        margin-top: 0;
+    }
+
+.card-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.action-card {
+    display: block;
+    background: #fff;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: var(--text);
+}
+
+    .action-card:hover {
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        color: var(--text);
+    }
+
+    .action-card h3 {
+        font-size: 1.05rem;
+        color: var(--blue);
+        margin: 0 0 4px;
+    }
+
+    .action-card p {
+        margin: 0;
+        color: #555;
+        font-size: 0.9rem;
+    }
+
+/* ===== Pages, forms, tables ===== */
+.panel {
+    background: #fff;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-top: 16px;
+}
+
+.page-title {
+    margin: 0 0 4px;
+    color: var(--blue);
+}
+
+.page-intro {
+    margin: 0 0 8px;
+    color: #555;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    box-shadow: none;
+}
+
+    .form-control:focus {
+        outline: 2px solid var(--blue-light);
+        border-color: var(--blue-light);
+        box-shadow: none;
+    }
+
+/* The messages that the validation attributes produce */
+.field-validation-error {
+    display: block;
+    color: #c0392b;
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+.input-validation-error {
+    border-color: #c0392b;
+}
+
+.validation-summary-errors {
+    color: #c0392b;
+}
+
+.alert-error {
+    background: #fdecea;
+    color: #c0392b;
+    border: 1px solid #f5c6cb;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #1e6b34;
+    border: 1px solid #b7dfc2;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 22px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+    .btn-primary:hover {
+        background: var(--blue-dark);
+        color: #fff;
+    }
+
+.btn-danger {
+    background: #c0392b;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 22px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+    .btn-danger:hover {
+        background: #962d22;
+        color: #fff;
+    }
+
+.login-box {
+    max-width: 420px;
+    margin: 24px auto 0;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .data-table th {
+        text-align: left;
+        background: var(--blue);
+        color: #fff;
+        padding: 10px 12px;
+    }
+
+    .data-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #e3e3e3;
+        vertical-align: top;
+    }
+
+    .data-table tr:hover td {
+        background: #f0f4fb;
+    }
+
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-available {
+    background: #fff3cd;
+    color: #8a6d00;
+}
+
+.badge-claimed {
+    background: #d4edda;
+    color: #1e6b34;
 }

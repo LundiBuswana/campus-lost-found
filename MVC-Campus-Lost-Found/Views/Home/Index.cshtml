@@ -1,8 +1,29 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@* This banner has the app name and my short description, which the brief asks for *@
+<div class="home-hero">
+    <h2>Welcome to Campus Lost &amp; Found</h2>
+    <p>
+        Found something that is not yours? Report it here so its owner can find it.
+        Lost something? Browse the items that have been handed in. Admins mark items
+        as claimed once the owner has been checked, and remove old items.
+    </p>
+</div>
+
+@* Three boxes that take people to the main pages *@
+<div class="card-row">
+    <a class="action-card" asp-controller="Items" asp-action="Index">
+        <h3>View Found Items</h3>
+        <p>See everything that has been handed in on campus.</p>
+    </a>
+    <a class="action-card" asp-controller="Items" asp-action="Create">
+        <h3>Add an Item</h3>
+        <p>Report an item that you found.</p>
+    </a>
+    <a class="action-card" asp-controller="Account" asp-action="Login">
+        <h3>Admin Login</h3>
+        <p>Mark items as claimed or delete old ones.</p>
+    </a>
 </div>

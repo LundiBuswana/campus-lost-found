@@ -1,0 +1,46 @@
+﻿@model IEnumerable<MVC_Campus_Lost_Found.Models.Item>
+
+@{
+    ViewData["Title"] = "View Found Items";
+}
+
+<h2 class="page-title">Found Items</h2>
+<p class="page-intro">Items that have been handed in. If one is yours, go to the lost-property desk with proof that it belongs to you.</p>
+
+<div class="panel">
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Found at</th>
+                    <th>Date found</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @* I loop through every item that the controller sent me *@
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ItemName</td>
+                        <td>@item.Description</td>
+                        <td>@item.Category</td>
+                        <td>@item.LocationFound</td>
+                        <td>@item.DateFound.ToString("dd MMM yyyy")</td>
+                        <td>
+                            <span class="badge @(item.Claimed ? "badge-claimed" : "badge-available")">@(item.Claimed ? "Claimed" : "Available")</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <p>No items have been added yet.</p>
+    }
+</div>

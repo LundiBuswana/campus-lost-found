@@ -1,0 +1,63 @@
+﻿@model MVC_Campus_Lost_Found.Models.Item
+
+@{
+    ViewData["Title"] = "Add an Item";
+}
+
+<h2 class="page-title">Add an Item</h2>
+<p class="page-intro">Did you find something? Fill in the details below and hand the item in at the lost-property desk.</p>
+
+@* This is the thank-you message from the controller *@
+@if (TempData["Message"] != null)
+{
+    <div class="alert-success">@TempData["Message"]</div>
+}
+
+<div class="panel">
+    <form asp-action="Create" method="post">
+        <div class="form-group">
+            <label asp-for="ItemName"></label>
+            <input asp-for="ItemName" class="form-control" placeholder="e.g. Black backpack" />
+            <span asp-validation-for="ItemName" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Colour, brand, anything that identifies it"></textarea>
+            <span asp-validation-for="Description" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Category"></label>
+            <select asp-for="Category" class="form-control">
+                <option value="">-- Select a category --</option>
+                <option>Electronics</option>
+                <option>Clothing</option>
+                <option>Stationery</option>
+                <option>Books</option>
+                <option>Bags</option>
+                <option>Other</option>
+            </select>
+            <span asp-validation-for="Category" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="LocationFound"></label>
+            <input asp-for="LocationFound" class="form-control" placeholder="e.g. Library entrance" />
+            <span asp-validation-for="LocationFound" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="DateFound"></label>
+            <input asp-for="DateFound" class="form-control" max="@(DateTime.Today.ToString("yyyy-MM-dd"))" />
+            <span asp-validation-for="DateFound" class="field-validation-error"></span>
+        </div>
+
+        <button type="submit" class="btn-primary">Add item</button>
+    </form>
+</div>
+
+@section Scripts {
+    @* This file makes the validation messages show before the form is sent *@
+    <partial name="_ValidationScriptsPartial" />
+}
