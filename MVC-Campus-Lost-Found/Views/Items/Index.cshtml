@@ -25,12 +25,12 @@
                 @foreach (var item in Model)
                 {
                     <tr>
-                        <td>@item.ItemName</td>
-                        <td>@item.Description</td>
-                        <td>@item.Category</td>
-                        <td>@item.LocationFound</td>
-                        <td>@item.DateFound.ToString("dd MMM yyyy")</td>
-                        <td>
+                        <td data-label="Item">@item.ItemName</td>
+                        <td data-label="Description">@item.Description</td>
+                        <td data-label="Category">@item.Category</td>
+                        <td data-label="Found at">@item.LocationFound</td>
+                        <td data-label="Date found">@item.DateFound.ToString("dd MMM yyyy")</td>
+                        <td data-label="Status">
                             <span class="badge @(item.Claimed ? "badge-claimed" : "badge-available")">@(item.Claimed ? "Claimed" : "Available")</span>
                         </td>
                     </tr>

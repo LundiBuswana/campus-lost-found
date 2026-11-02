@@ -2,12 +2,15 @@
     // I read the current controller and action, so I can highlight the link of the page I am on
     var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
     var act = ViewContext.RouteData.Values["action"]?.ToString();
+
+    // I check once if the admin is logged in, and use it in both menus
+    bool isAdmin = User.Identity != null && User.Identity.IsAuthenticated;
 }
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>@ViewData["Title"] - Campus Lost &amp; Found</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     @* I load my own css AFTER bootstrap, so my rules win and change the default look *@
@@ -16,9 +19,8 @@
 <body>
     <div class="layout">
 
-        @* This is my left sidebar. It shows on every page. *@
+        @* ===== My left sidebar. It stays in place when the page scrolls. ===== *@
         <aside class="sidebar">
-            @* My logo and title are one link. Clicking it takes me to the home page. *@
             <a asp-controller="Home" asp-action="Index" class="brand">
                 <img src="~/images/Logo.png" alt="Nelson Mandela University logo" class="brand-logo" />
                 <span class="brand-text">Campus Lost &amp; Found</span>
@@ -29,15 +31,13 @@
                 <a asp-controller="Items" asp-action="Index" class="@(ctrl == "Items" && act == "Index" ? "selected" : "")">View Found Items</a>
                 <a asp-controller="Items" asp-action="Create" class="@(ctrl == "Items" && act == "Create" ? "selected" : "")">Add an Item</a>
 
-                @* Only a logged-in admin sees Manage Items *@
-                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                @if (isAdmin)
                 {
                     <a asp-controller="Items" asp-action="Manage" class="@(ctrl == "Items" && (act == "Manage" || act == "Claim" || act == "Delete") ? "selected" : "")">Manage Items</a>
                 }
             </nav>
 
-            @* This part changes depending on whether the admin is logged in *@
-            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            @if (isAdmin)
             {
                 <form asp-controller="Account" asp-action="Logout" method="post">
                     <button type="submit" class="login-link logout-btn">Logout</button>
@@ -59,6 +59,58 @@
             </footer>
         </div>
     </div>
+
+    @* ===== My bottom buttons. They only show on phones, because my CSS hides them on big screens.
+           The icons are SVG drawn inside the page, so they work with no internet. ===== *@
+    <nav class="bottom-nav">
+        <a asp-controller="Home" asp-action="Index" class="@(ctrl == "Home" ? "selected" : "")">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 22V12h6v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Home</span>
+        </a>
+        <a asp-controller="Items" asp-action="Index" class="@(ctrl == "Items" && act == "Index" ? "selected" : "")">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Items</span>
+        </a>
+        <a asp-controller="Items" asp-action="Create" class="@(ctrl == "Items" && act == "Create" ? "selected" : "")">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 8v8 M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Add</span>
+        </a>
+
+        @* The last buttons change when the admin is logged in, like my sidebar does *@
+        @if (isAdmin)
+        {
+            <a asp-controller="Items" asp-action="Manage" class="@(ctrl == "Items" && (act == "Manage" || act == "Claim" || act == "Delete") ? "selected" : "")">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2 M9 12h6 M9 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Manage</span>
+            </a>
+            @* Logout must be a POST, so it is a form with a button *@
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Logout</span>
+                </button>
+            </form>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login" class="@(ctrl == "Account" ? "selected" : "")">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4 M10 17l5-5-5-5 M15 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Admin</span>
+            </a>
+        }
+    </nav>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

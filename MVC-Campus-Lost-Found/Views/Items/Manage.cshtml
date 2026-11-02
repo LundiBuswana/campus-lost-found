@@ -31,22 +31,20 @@
                 @foreach (var item in Model)
                 {
                     <tr>
-                        <td>@item.ItemName</td>
-                        <td>@item.Category</td>
-                        <td>@item.LocationFound</td>
-                        <td>@item.DateFound.ToString("dd MMM yyyy")</td>
-                        <td>
+                        <td data-label="Item">@item.ItemName</td>
+                        <td data-label="Category">@item.Category</td>
+                        <td data-label="Found at">@item.LocationFound</td>
+                        <td data-label="Date found">@item.DateFound.ToString("dd MMM yyyy")</td>
+                        <td data-label="Status">
                             <span class="badge @(item.Claimed ? "badge-claimed" : "badge-available")">@(item.Claimed ? "Claimed" : "Available")</span>
                         </td>
-                        <td>@item.ClaimentName</td>
-                        <td>
-                            @* I only offer Mark as claimed for items that are not claimed yet *@
+                        <td data-label="Claimed by">@item.ClaimentName</td>
+                        <td data-label="Actions" class="actions-cell">
                             @if (!item.Claimed)
                             {
-                                <a asp-action="Claim" asp-route-id="@item.ItemID">Mark as claimed</a>
-                                <span> | </span>
+                                <a asp-action="Claim" asp-route-id="@item.ItemID" class="action-btn">Mark as claimed</a>
                             }
-                            <a asp-action="Delete" asp-route-id="@item.ItemID">Delete</a>
+                            <a asp-action="Delete" asp-route-id="@item.ItemID" class="action-btn action-danger">Delete</a>
                         </td>
                     </tr>
                 }

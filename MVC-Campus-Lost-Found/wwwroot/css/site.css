@@ -25,12 +25,18 @@ body {
     min-height: 100vh;
 }
 
+/* The sidebar stays in place on big screens. If its content is too tall, it scrolls inside itself. */
 .sidebar {
     width: 240px;
     background: var(--blue);
     color: #fff;
     padding: 20px 0;
     flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    align-self: flex-start;
 }
 
 /* Logo on top, name below it */
@@ -117,12 +123,16 @@ body {
     padding: 28px 32px;
 }
 
+/* The footer stays at the bottom of the screen on big screens */
 .site-footer {
     background: var(--blue-dark);
     color: #fff;
     padding: 14px 32px;
     font-size: 0.9rem;
     text-align: center;
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
 }
 
 /* ===== Home page ===== */
@@ -330,4 +340,237 @@ body {
 .badge-claimed {
     background: #d4edda;
     color: #1e6b34;
+}
+
+/* ===== My bottom buttons. Hidden on big screens. ===== */
+.bottom-nav {
+    display: none;
+}
+
+/* ===== Tablets: a slimmer sidebar and two cards per row ===== */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .card-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ===== Phones: the menu moves to the bottom ===== */
+@media (max-width: 768px) {
+
+    /* I stack the page: the top strip first, then the content */
+    .layout {
+        flex-direction: column;
+    }
+
+    /* The sidebar becomes a slim top strip with only the logo and the name */
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        padding: 10px 0;
+    }
+
+        /* I hide the sidebar menu and login, because the bottom buttons do that job now */
+        .sidebar .side-menu,
+        .sidebar .login-link,
+        .sidebar form {
+            display: none;
+        }
+
+    /* The logo sits on the left of the name now, not on top of it */
+    .brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 16px 10px;
+        margin-bottom: 0;
+        border-bottom: none;
+    }
+
+    .brand-logo {
+        width: 56px;
+        margin: 0;
+        padding: 4px;
+    }
+
+    .brand-text {
+        font-size: 1rem;
+    }
+
+    .content {
+        padding: 16px;
+    }
+
+    .home-hero {
+        padding: 32px 20px;
+    }
+
+    .card-row {
+        grid-template-columns: 1fr;
+    }
+
+    .data-table th, .data-table td {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    /* The footer is a normal footer on phones, and I leave room for the buttons under it */
+    .site-footer {
+        position: static;
+        padding: 12px 16px;
+    }
+
+    body {
+        padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    }
+
+    /* The bottom bar stays fixed at the bottom of the screen */
+    .bottom-nav {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: calc(64px + env(safe-area-inset-bottom));
+        padding-bottom: env(safe-area-inset-bottom);
+        background: var(--blue);
+        border-top: 1px solid var(--blue-light);
+        z-index: 100;
+    }
+
+        /* Each button shares the width equally, with the icon on top and the word below */
+        .bottom-nav a,
+        .bottom-nav button {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.72rem;
+            background: none;
+            border: none;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .bottom-nav form {
+            flex: 1;
+            display: flex;
+        }
+
+        .bottom-nav a.selected,
+        .bottom-nav a:active,
+        .bottom-nav button:active {
+            background: var(--blue-dark);
+        }
+
+        .bottom-nav svg {
+            width: 22px;
+            height: 22px;
+        }
+}
+/* Action links look like small buttons on every screen size */
+.action-btn {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid var(--blue);
+    border-radius: 6px;
+    color: var(--blue);
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin: 2px 4px 2px 0;
+}
+
+    .action-btn:hover {
+        background: var(--blue);
+        color: #fff;
+    }
+
+.action-danger {
+    border-color: #c0392b;
+    color: #c0392b;
+}
+
+    .action-danger:hover {
+        background: #c0392b;
+        color: #fff;
+    }
+
+/* ===== Phones: each table row becomes a card, so nothing scrolls sideways ===== */
+@media (max-width: 768px) {
+    /* I hide the header row. The labels move into each card instead. */
+    .data-table thead {
+        display: none;
+    }
+
+    .data-table,
+    .data-table tbody,
+    .data-table tr,
+    .data-table td {
+        display: block;
+        width: 100%;
+    }
+
+        .data-table tr {
+            background: #fff;
+            border: 1px solid #dcdcdc;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            padding: 6px 14px;
+        }
+
+            .data-table tr:hover td {
+                background: none;
+            }
+
+        /* The label is on the left and the value is on the right */
+        .data-table td {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 0;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+
+            .data-table td:last-child {
+                border-bottom: none;
+            }
+
+            /* I take the label text from the data-label I wrote in the view */
+            .data-table td::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: var(--blue);
+                text-align: left;
+                flex-shrink: 0;
+            }
+
+            /* An empty cell (for example Claimed by) is hidden, so the card stays short */
+            .data-table td:empty {
+                display: none;
+            }
+
+    /* The action buttons sit together at the bottom of the card */
+    .actions-cell {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    /* The white box around the list is not needed, because each card is its own box */
+    .panel .table-wrap {
+        overflow-x: visible;
+    }
 }
