@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Data;
+using System.Web.UI.WebControls;
 using WebForms_Campus_Lost_Found.Helpers;
 
 namespace WebForms_Campus_Lost_Found
@@ -14,6 +15,17 @@ namespace WebForms_Campus_Lost_Found
                 LoadItems();
             }
         }
+        // For each row, I save the column title on every cell. My CSS shows it as the label on phones.
+        protected void gvItems_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                for (int i = 0; i < e.Row.Cells.Count; i++)
+                {
+                    e.Row.Cells[i].Attributes["data-label"] = gvItems.Columns[i].HeaderText;
+                }
+            }
+        }
 
         private void LoadItems()
         {
@@ -21,7 +33,8 @@ namespace WebForms_Campus_Lost_Found
             // I do not select ClaimentName, because visitors should not see who claimed an item.
             DataTable items = DbHelper.GetData(
                 "SELECT ItemID, ItemName, [Description], Category, LocationFound, DateFound, Claimed " +
-                "FROM Items ORDER BY DateFound DESC, ItemID DESC");
+                "FROM Items ORDER BY DateFound DESC, ItemID DESC",
+                new string[] { });
 
             gvItems.DataSource = items;
             gvItems.DataBind();

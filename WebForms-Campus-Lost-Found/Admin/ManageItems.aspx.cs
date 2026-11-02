@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Configuration;
 using System.Data.OleDb;
+using System.Web.UI.WebControls;
 
 namespace WebForms_Campus_Lost_Found.Admin
 {
@@ -16,6 +17,18 @@ namespace WebForms_Campus_Lost_Found.Admin
             }
         }
 
+        // For each row, I save the column title on every cell. My CSS shows it as the label on phones.
+        protected void gvItems_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                for (int i = 0; i < e.Row.Cells.Count; i++)
+                {
+                    e.Row.Cells[i].Attributes["data-label"] = gvItems.Columns[i].HeaderText;
+                }
+            }
+        }
+
         // I put my two SELECT queries in one method inside this page, because I need
         // to run them again after every claim and every delete
         private void LoadData()
@@ -26,7 +39,7 @@ namespace WebForms_Campus_Lost_Found.Admin
             {
                 conn.Open();
 
-                // SELECT 1: all the items for the grid
+               
                 string sql1 = "SELECT ItemID, ItemName, Category, LocationFound, DateFound, Claimed, ClaimentName " +
                               "FROM Items ORDER BY DateFound DESC, ItemID DESC";
                 OleDbCommand cmd1 = new OleDbCommand(sql1, conn);
@@ -67,15 +80,15 @@ namespace WebForms_Campus_Lost_Found.Admin
 
             string connString = ConfigurationManager.ConnectionStrings["LostFoundConn"].ConnectionString;
 
-            // My UPDATE query. The ? marks are filled in order: claimed, name, then ID.
-            string sql = "UPDATE Items SET Claimed = ?, ClaimentName = ? WHERE ItemID = ?";
+            
+            string sql = "UPDATE Items SET Claimed = @claimed, ClaimentName = @claimantName WHERE ItemID = @itemID";
 
             using (OleDbConnection conn = new OleDbConnection(connString))
             using (OleDbCommand cmd = new OleDbCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("?", true);
-                cmd.Parameters.AddWithValue("?", claimant);
-                cmd.Parameters.AddWithValue("?", Convert.ToInt32(ddlItems.SelectedValue));
+                cmd.Parameters.AddWithValue("@claimed", true);
+                cmd.Parameters.AddWithValue("@claimantName", claimant);
+                cmd.Parameters.AddWithValue("@itemID", Convert.ToInt32(ddlItems.SelectedValue));
 
                 conn.Open();
                 cmd.ExecuteNonQuery();
@@ -98,12 +111,12 @@ namespace WebForms_Campus_Lost_Found.Admin
             string connString = ConfigurationManager.ConnectionStrings["LostFoundConn"].ConnectionString;
 
             // My DELETE query
-            string sql = "DELETE FROM Items WHERE ItemID = ?";
+            string sql = "DELETE FROM Items WHERE ItemID = @itemID";
 
             using (OleDbConnection conn = new OleDbConnection(connString))
             using (OleDbCommand cmd = new OleDbCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("?", Convert.ToInt32(ddlItems.SelectedValue));
+                cmd.Parameters.AddWithValue("@itemID", Convert.ToInt32(ddlItems.SelectedValue));
 
                 conn.Open();
                 cmd.ExecuteNonQuery();

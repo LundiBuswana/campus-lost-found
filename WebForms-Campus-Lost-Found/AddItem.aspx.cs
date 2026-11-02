@@ -37,18 +37,18 @@ namespace WebForms_Campus_Lost_Found
 
             // My INSERT query. A new item always starts as not claimed, and ClaimentName stays empty.
             string sql = "INSERT INTO Items (ItemName, [Description], Category, LocationFound, DateFound, Claimed) " +
-                         "VALUES (?, ?, ?, ?, ?, ?)";
+                         "VALUES (@itemName, @description, @category, @locationFound, @dateFound, @claimed)";
 
             using (OleDbConnection conn = new OleDbConnection(connString))
             using (OleDbCommand cmd = new OleDbCommand(sql, conn))
             {
-                // The ? marks are filled in this exact order, so the order here must match the SQL
-                cmd.Parameters.AddWithValue("?", txtName.Text.Trim());
-                cmd.Parameters.AddWithValue("?", txtDescription.Text.Trim());
-                cmd.Parameters.AddWithValue("?", ddlCategory.SelectedValue);
-                cmd.Parameters.AddWithValue("?", txtLocation.Text.Trim());
-                cmd.Parameters.AddWithValue("?", dateFound);
-                cmd.Parameters.AddWithValue("?", false);
+                // The @ marks are filled in this exact order, so the order here must match the SQL
+                cmd.Parameters.AddWithValue("@itemName", txtName.Text.Trim());
+                cmd.Parameters.AddWithValue("@description", txtDescription.Text.Trim());
+                cmd.Parameters.AddWithValue("@category", ddlCategory.SelectedValue);
+                cmd.Parameters.AddWithValue("@locationFound", txtLocation.Text.Trim());
+                cmd.Parameters.AddWithValue("@dateFound", dateFound);
+                cmd.Parameters.AddWithValue("@claimed", false);
 
                 conn.Open();
                 cmd.ExecuteNonQuery();

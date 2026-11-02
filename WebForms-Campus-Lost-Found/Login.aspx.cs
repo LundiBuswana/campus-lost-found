@@ -25,9 +25,10 @@ namespace WebForms_Campus_Lost_Found
             string passwordHash = DbHelper.HashPassword(txtPassword.Text);
 
             // I only SELECT here. Login never changes the database.
-            // The two ? marks are filled in order: username first, then hash.
+            // The two @ marks are filled in order: username first, then hash.
             DataTable result = DbHelper.GetData(
-                "SELECT UserID FROM Users WHERE Username = ? AND PasswordHash = ?",
+                "SELECT UserID FROM Users WHERE Username = @username AND PasswordHash = @passwordHash",
+                new string[] { "@username", "@passwordHash" },
                 username, passwordHash);
 
             if (result.Rows.Count == 1)

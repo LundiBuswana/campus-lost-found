@@ -16,13 +16,13 @@ namespace WebForms_Campus_Lost_Found.Helpers
         }
 
         // I use this for SELECT. It gives back a table of rows.
-        // The parameters go in the same order as the ? marks in my SQL.
-        public static DataTable GetData(string sql, params object[] values)
+        // The parameters go in the same order as the @ marks in my SQL.
+        public static DataTable GetData(string sql, string[] paramNames, params object[] values)
         {
             using (OleDbConnection conn = new OleDbConnection(ConnString))
             using (OleDbCommand cmd = new OleDbCommand(sql, conn))
             {
-                AddParameters(cmd, values);
+                AddParameters(cmd, paramNames, values);
                 DataTable table = new DataTable();
                 OleDbDataAdapter adapter = new OleDbDataAdapter(cmd);
                 adapter.Fill(table);   // Fill opens and closes the connection for me
@@ -31,24 +31,24 @@ namespace WebForms_Campus_Lost_Found.Helpers
         }
 
         // I use this for INSERT, UPDATE and DELETE. It gives back how many rows changed.
-        public static int ExecuteNonQuery(string sql, params object[] values)
+        public static int ExecuteNonQuery(string sql, string[] paramNames, params object[] values)
         {
             using (OleDbConnection conn = new OleDbConnection(ConnString))
             using (OleDbCommand cmd = new OleDbCommand(sql, conn))
             {
-                AddParameters(cmd, values);
+                AddParameters(cmd, paramNames, values);
                 conn.Open();
                 return cmd.ExecuteNonQuery();
             }
         }
 
         // I add each value as a parameter. This stops SQL injection.
-        // OleDb needs them in the same order as the ? marks.
-        private static void AddParameters(OleDbCommand cmd, object[] values)
+        // OleDb needs them in the same order as the @ marks.
+        private static void AddParameters(OleDbCommand cmd, string[] paramNames, object[] values)
         {
-            foreach (object value in values)
+            for (int i = 0; i < values.Length; i++)
             {
-                cmd.Parameters.AddWithValue("?", value ?? DBNull.Value);
+                cmd.Parameters.AddWithValue(paramNames[i], values[i] ?? DBNull.Value);
             }
         }
         public static string HashPassword(string password)

@@ -9,7 +9,7 @@
     <div class="panel">
         <div class="table-wrap">
             <%-- I fill this table in the code-behind with my own SELECT, no data source wizard --%>
-            <asp:GridView ID="gvItems" runat="server" AutoGenerateColumns="False"
+            <asp:GridView ID="gvItems" OnRowDataBound="gvItems_RowDataBound" runat="server" AutoGenerateColumns="False"
                 CssClass="data-table" GridLines="None"
                 EmptyDataText="No items have been added yet.">
                 <Columns>

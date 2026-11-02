@@ -14,7 +14,7 @@
     <div class="panel">
         <h3>All items</h3>
         <div class="table-wrap">
-            <asp:GridView ID="gvItems" runat="server" AutoGenerateColumns="False"
+            <asp:GridView ID="gvItems" OnRowDataBound="gvItems_RowDataBound" runat="server" AutoGenerateColumns="False"
                 CssClass="data-table" GridLines="None"
                 EmptyDataText="There are no items in the database.">
                 <Columns>
