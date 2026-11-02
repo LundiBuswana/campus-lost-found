@@ -573,4 +573,9 @@ body {
     .panel .table-wrap {
         overflow-x: visible;
     }
+    .panel:has(.data-table) {
+        background: none;
+        border: none;
+        padding: 0;
+    }
 }
